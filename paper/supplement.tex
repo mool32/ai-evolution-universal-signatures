@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.3}
+
+\title{\textbf{Supplementary Materials}\\[6pt]
+Universal statistical signatures of evolution\\in artificial intelligence architectures}
+\author{Theodor Serbanescu}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Table S1: Biological DFE Parameters}
+
+Published DFE parameters used for comparison. ``Experimental'' indicates direct mutagenesis with fitness assays; ``Population-genetic'' indicates inference from polymorphism/divergence data. Where gamma shape $\beta$ was not reported in the original study, it is omitted.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llccccccl@{}}
+\toprule
+Organism & Study & Method & f$_\text{let}$ & f$_\text{del}$ & f$_\text{neu}$ & f$_\text{ben}$ & $\beta$ & Notes \\
+\midrule
+VSV virus & Sanju{\'a}n 2004 & Experimental & 0.40 & 0.29 & 0.27 & 0.04 & --- & Log-normal preferred \\
+ & & (91 mutations) & & & & & & over gamma for \\
+ & & & & & & & & deleterious tail \\[3pt]
+Bact.\ $\varphi 6$ & Burch 2003 & Experimental & 0.20 & 0.52 & 0.24 & 0.04 & --- & Focus on epistasis \\[3pt]
+\textit{E.\ coli} TEM-1 & Bank 2014 & Experimental & 0.08 & 0.42 & 0.45 & 0.05 & --- & 990 single AA \\
+ & & (deep mutational & & & & & & mutants; bimodal \\
+ & & scanning) & & & & & & DFE \\[3pt]
+\textit{S.\ cerevisiae} & Wloch 2001 & Experimental & 0.03 & 0.57 & 0.37 & 0.03 & --- & MA experiment; \\
+ & & (MA lines) & & & & & & direct fitness \\
+ & & & & & & & & measurement \\[3pt]
+\textit{D.\ melanogaster} & Keightley 2007 & Pop-genetic & 0.02 & 0.50 & 0.45 & 0.03 & $\sim$0.4 & SFS-based inference \\[3pt]
+\textit{D.\ melanogaster} & Loewe 2006 & Pop-genetic & 0.00 & 0.70 & 0.28 & 0.02 & --- & Divergence-based \\[3pt]
+\textit{C.\ reinhardtii} & B{\"o}ndel 2019 & Pop-genetic & 0.00 & 0.45 & 0.50 & 0.05 & --- & SFS-based \\[3pt]
+\textit{M.\ musculus} & Halligan 2009 & Pop-genetic & 0.00 & 0.55 & 0.42 & 0.03 & $\sim$0.3 & Wild mice \\[3pt]
+\textit{H.\ sapiens} & Eyre-Walker 2006 & Pop-genetic & 0.00 & 0.55 & 0.40 & 0.05 & $\sim$0.2 & AA-changing \\
+\bottomrule
+\end{tabular}
+\caption{Biological DFE parameters used for comparison. Fractions are approximate and may not sum to exactly 1.0 due to rounding and classification thresholds. Gamma shape $\beta$ reported only where population-genetic estimation was performed.}
+\label{tab:bio_dfe}
+\end{table}
+
+\section*{Table S2: Robustness --- Full Dataset vs Major Ablations Only}
+
+Comparison of DFE statistics between the primary analysis (major ablations, $n = 568$) and the full dataset ($n = 935$).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Statistic & Major only ($n = 568$) & All ablations ($n = 935$) \\
+\midrule
+f$_\text{del}$ & 0.680 [0.641, 0.718] & 0.648 [0.617, 0.679] \\
+f$_\text{neu}$ & 0.190 [0.158, 0.222] & 0.221 [0.196, 0.249] \\
+f$_\text{ben}$ & 0.130 [0.104, 0.158] & 0.130 [0.107, 0.153] \\
+Skewness & $-2.23$ & $-2.61$ \\
+Excess kurtosis & 29.2 & 31.4 \\
+$\beta$ (gamma shape) & 0.65 [0.59, 0.72] & 0.63 [0.59, 0.68] \\
+Best fit (AIC) & Student's $t$ ($-428$) & Student's $t$ ($-989$) \\
+\midrule
+\multicolumn{3}{l}{\textit{Biological comparison (normalized KS distance)}} \\
+\textit{D.\ melanogaster} & 0.07 & 0.07 \\
+\textit{S.\ cerevisiae} & 0.09 & 0.07 \\
+Bact.\ $\varphi 6$ & 0.15 & 0.11 \\
+VSV virus & 0.19 & 0.15 \\
+\bottomrule
+\end{tabular}
+\caption{Brackets indicate 95\% bootstrap confidence intervals (2{,}000 resamples). Key result: distributional form (Student's $t$), DFE proportions, and biological matches are consistent between the two analyses.}
+\label{tab:robustness}
+\end{table}
+
+\section*{Table S3: Convergence Under Strict Independence Criterion}
+
+Architectural traits counted under two definitions of ``independent invention.'' Standard: different research groups without direct citation. Strict: different application domains with no shared authors.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Trait & Standard & Strict & Strict examples \\
+\midrule
+Attention mechanism & 5 & 4 & NLP (Bahdanau), CV (RAM), CV-video (Non-local), Multimodal (CLIP) \\
+Feature normalization & 5 & 4 & CV (BN), NLP (LN), CV-style (IN), CV-detection (GN) \\
+Gating / multiplicative & 5 & 4 & NLP-recurrent (LSTM), NLP-FF (GLU), CV (SE-Net), NLP-SSM (Mamba) \\
+Positional encoding & 5 & 3 & NLP-absolute (GPT), NLP-relative (Shaw), NLP-rotary (RoPE) \\
+Contrastive SSL & 5 & 4 & CV (SimCLR), CV (MoCo), Audio (wav2vec), NLP (BERT) \\
+Skip connections & 4 & 3 & CV-class (ResNet), CV-seg (U-Net), NLP (Highway) \\
+Stochastic regularization & 4 & 3 & General (Dropout), CV (DropPath), CV (DropBlock) \\
+Multi-scale processing & 4 & 3 & CV-detection (FPN), CV-seg (U-Net), CV-pose (HRNet) \\
+Data augmentation & 4 & 3 & CV (Mixup), CV (CutOut), CV (AutoAugment) \\
+Encoder-decoder & 4 & 3 & NLP (Seq2Seq), CV-seg (U-Net), Generative (VAE) \\
+Patch tokenization & 4 & 3 & NLP (BPE), CV (ViT), Generative (VQ-VAE) \\
+Depthwise separable conv & 3 & 2 & CV (Inception), CV-mobile (ShuffleNet) \\
+MoE / conditional compute & 3 & 2 & NLP (MoE-Shazeer), NLP (Mixtral) \\
+Knowledge distillation & 3 & 2 & General (Hinton), CV (FitNets) \\
+\midrule
+\textbf{Mean} & \textbf{4.1} & \textbf{3.1} & \\
+Traits with $\geq 3$ strict & --- & 11/14 & \\
+\bottomrule
+\end{tabular}
+\caption{Under the strict criterion, mean convergence decreases from 4.1 to 3.1 independent inventions, and 11 of 14 traits retain $\geq 3$ independent origins. We note that even domain separation does not guarantee true independence, as ML researchers routinely read across domains (see Limitations in main text).}
+\label{tab:strict_convergence}
+\end{table}
+
+\section*{Table S4: AI Architecture Catalog (H3)}
+
+The complete catalog of 125 named architectures used for diversification analysis is provided as a separate file: \texttt{architecture\_catalog.csv}. Each entry includes: name, year of publication, domain niche, parent architecture(s), and key architectural components.
+
+\section*{Temporal DFE Shift --- Extended Analysis}
+
+At an intermediate sample size ($n = 594$), we observed a statistically significant temporal DFE shift between early (2014--2018) and late (2019--2024) architectures (KS $= 0.240$, $p = 0.001$), with later architectures showing a more constrained DFE (higher fraction deleterious, lower fraction neutral). This was consistent with the biological pattern of genome compaction.
+
+At the final sample size ($n = 935$), this significance was lost (KS $= 0.130$, $p = 0.128$). The primary reason is imbalanced sample sizes: only 87 ablation experiments come from 2014--2018 papers, compared to 848 from 2019--2024. The early period is undersampled because: (a) fewer papers were published, (b) ablation studies were less standardized, and (c) our arXiv search was biased toward recent papers with higher keyword density.
+
+We report this trajectory transparently:
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Dataset size & $n_\text{early}$ & $n_\text{late}$ & KS $p$-value \\
+\midrule
+$n = 594$ & 70 & 524 & 0.001 \\
+$n = 935$ & 87 & 848 & 0.128 \\
+\bottomrule
+\end{tabular}
+\caption{The temporal shift loses significance as dataset grows, suggesting the effect at $n = 594$ was partly driven by small early-period sample size. A targeted collection of additional early-period (2014--2018) ablation studies would be needed to resolve this question definitively.}
+\end{table}
+
+\section*{LLM Extraction Pipeline --- Methodological Details}
+
+\subsection*{Candidate paper identification}
+
+We queried the arXiv API with 49 search queries targeting papers containing ``ablation study,'' ``ablation experiment,'' or related terms across six ML subcategories (cs.CV, cs.CL, cs.LG, cs.SD, cs.AI, cs.RO). This yielded 3{,}040 unique papers. Papers were scored by keyword frequency (ablation mentions, benchmark mentions, architecture terms) and 164 high-confidence candidates (score $\geq 4$) were selected for processing.
+
+\subsection*{PDF processing}
+
+Papers were downloaded from arXiv as PDF and converted to text using \texttt{pdftotext} (Poppler). Text was truncated to the 25{,}000-character window centered on the median ``ablation'' keyword occurrence to focus on ablation-relevant sections.
+
+\subsection*{LLM extraction}
+
+Each text window was submitted to Claude Sonnet (Anthropic) with a structured prompt requesting extraction of: base model name, baseline metric value, metric name, ablation description, ablated metric value, direction (higher/lower is better), and mutation type classification (major/minor/intermediate). The model returned JSON arrays that were parsed, validated (numeric fields checked, $|\Delta| > 5$ excluded), and appended to the dataset.
+
+\subsection*{Quality control}
+
+Five entries with $|\Delta| > 5$ were excluded as likely extraction errors (e.g., misread table values). No manual verification of individual LLM-extracted entries was performed beyond the aggregate comparison with manually curated data (Fig.~2C in main text), which showed that the extraction captured broader variation (including beneficial mutations) rather than introducing systematic errors.
+
+\end{document}

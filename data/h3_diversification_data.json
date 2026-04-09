@@ -1,0 +1,606 @@
+{
+  "ai_yearly": {
+    "2012": {
+      "new": 1,
+      "cumulative": 1,
+      "names": [
+        "AlexNet"
+      ]
+    },
+    "2013": {
+      "new": 2,
+      "cumulative": 3,
+      "names": [
+        "RCNN",
+        "DQN"
+      ]
+    },
+    "2014": {
+      "new": 8,
+      "cumulative": 11,
+      "names": [
+        "VGG",
+        "GoogLeNet",
+        "GAN",
+        "FCN",
+        "LSTM",
+        "GRU",
+        "Seq2Seq",
+        "Dropout"
+      ]
+    },
+    "2015": {
+      "new": 9,
+      "cumulative": 20,
+      "names": [
+        "ResNet",
+        "Fast RCNN",
+        "Faster RCNN",
+        "SSD",
+        "YOLO",
+        "DCGAN",
+        "U-Net",
+        "Attention",
+        "Batch Normalization"
+      ]
+    },
+    "2016": {
+      "new": 10,
+      "cumulative": 30,
+      "names": [
+        "DenseNet",
+        "SqueezeNet",
+        "YOLOv2",
+        "DeepLab",
+        "PSPNet",
+        "WaveNet",
+        "A3C",
+        "GCN",
+        "Layer Normalization",
+        "DropPath"
+      ]
+    },
+    "2017": {
+      "new": 16,
+      "cumulative": 46,
+      "names": [
+        "MobileNet",
+        "ShuffleNet",
+        "NASNet",
+        "SENet",
+        "ResNeXt",
+        "Transformer",
+        "WGAN",
+        "ProGAN",
+        "CycleGAN",
+        "Mask RCNN",
+        "DeepLabv3",
+        "Tacotron",
+        "PPO",
+        "GraphSAGE",
+        "GAT",
+        "Mixup"
+      ]
+    },
+    "2018": {
+      "new": 7,
+      "cumulative": 53,
+      "names": [
+        "BERT",
+        "GPT",
+        "YOLOv3",
+        "StyleGAN",
+        "SAC",
+        "GIN",
+        "Group Normalization"
+      ]
+    },
+    "2019": {
+      "new": 11,
+      "cumulative": 64,
+      "names": [
+        "EfficientNet",
+        "XLNet",
+        "RoBERTa",
+        "ALBERT",
+        "T5",
+        "StyleGAN2",
+        "HRNet",
+        "Wav2Vec",
+        "MuZero",
+        "RMSNorm",
+        "CutMix"
+      ]
+    },
+    "2020": {
+      "new": 14,
+      "cumulative": 78,
+      "names": [
+        "RegNet",
+        "ELECTRA",
+        "GPT-3",
+        "DeBERTa",
+        "ViT",
+        "DeiT",
+        "YOLOv4",
+        "YOLOv5",
+        "DETR",
+        "DDPM",
+        "DDIM",
+        "Score-based",
+        "SwiGLU",
+        "GShard"
+      ]
+    },
+    "2021": {
+      "new": 19,
+      "cumulative": 97,
+      "names": [
+        "Swin",
+        "BEiT",
+        "MAE",
+        "CvT",
+        "PVT",
+        "Twins",
+        "SegFormer",
+        "DiNO",
+        "StyleGAN3",
+        "Guided Diffusion",
+        "DALL-E",
+        "LDM",
+        "S4",
+        "HuBERT",
+        "CLIP",
+        "ALIGN",
+        "Decision Transformer",
+        "RoPE",
+        "Switch Transformer"
+      ]
+    },
+    "2022": {
+      "new": 12,
+      "cumulative": 109,
+      "names": [
+        "ConvNeXt",
+        "PaLM",
+        "YOLOv7",
+        "Stable Diffusion",
+        "DALL-E 2",
+        "Imagen",
+        "DiT",
+        "H3",
+        "Whisper",
+        "AudioLM",
+        "Flamingo",
+        "FlashAttention"
+      ]
+    },
+    "2023": {
+      "new": 12,
+      "cumulative": 121,
+      "names": [
+        "LLaMA",
+        "Mistral",
+        "SAM",
+        "DINOv2",
+        "YOLOv8",
+        "SDXL",
+        "DALL-E 3",
+        "Hyena",
+        "Mamba",
+        "LLaVA",
+        "GPT-4V",
+        "GQA"
+      ]
+    },
+    "2024": {
+      "new": 4,
+      "cumulative": 125,
+      "names": [
+        "Mixtral",
+        "Gemma",
+        "Flux",
+        "Mamba2"
+      ]
+    }
+  },
+  "ai_families": {
+    "CNN": {
+      "2012": [
+        "AlexNet"
+      ],
+      "2014": [
+        "VGG",
+        "GoogLeNet"
+      ],
+      "2015": [
+        "ResNet"
+      ],
+      "2016": [
+        "DenseNet",
+        "SqueezeNet"
+      ],
+      "2017": [
+        "MobileNet",
+        "ShuffleNet",
+        "NASNet",
+        "SENet",
+        "ResNeXt"
+      ],
+      "2019": [
+        "EfficientNet"
+      ],
+      "2020": [
+        "RegNet"
+      ],
+      "2022": [
+        "ConvNeXt"
+      ]
+    },
+    "Transformer_NLP": {
+      "2017": [
+        "Transformer"
+      ],
+      "2018": [
+        "BERT",
+        "GPT"
+      ],
+      "2019": [
+        "XLNet",
+        "RoBERTa",
+        "ALBERT",
+        "T5"
+      ],
+      "2020": [
+        "ELECTRA",
+        "GPT-3",
+        "DeBERTa"
+      ],
+      "2022": [
+        "PaLM"
+      ],
+      "2023": [
+        "LLaMA",
+        "Mistral"
+      ],
+      "2024": [
+        "Mixtral",
+        "Gemma"
+      ]
+    },
+    "ViT": {
+      "2020": [
+        "ViT",
+        "DeiT"
+      ],
+      "2021": [
+        "Swin",
+        "BEiT",
+        "MAE",
+        "CvT",
+        "PVT",
+        "Twins",
+        "SegFormer",
+        "DiNO"
+      ],
+      "2023": [
+        "SAM",
+        "DINOv2"
+      ]
+    },
+    "Detection": {
+      "2013": [
+        "RCNN"
+      ],
+      "2015": [
+        "Fast RCNN",
+        "Faster RCNN",
+        "SSD",
+        "YOLO"
+      ],
+      "2016": [
+        "YOLOv2"
+      ],
+      "2018": [
+        "YOLOv3"
+      ],
+      "2020": [
+        "YOLOv4",
+        "YOLOv5",
+        "DETR"
+      ],
+      "2022": [
+        "YOLOv7"
+      ],
+      "2023": [
+        "YOLOv8"
+      ]
+    },
+    "GAN": {
+      "2014": [
+        "GAN"
+      ],
+      "2015": [
+        "DCGAN"
+      ],
+      "2017": [
+        "WGAN",
+        "ProGAN",
+        "CycleGAN"
+      ],
+      "2018": [
+        "StyleGAN"
+      ],
+      "2019": [
+        "StyleGAN2"
+      ],
+      "2021": [
+        "StyleGAN3"
+      ]
+    },
+    "Diffusion": {
+      "2020": [
+        "DDPM",
+        "DDIM",
+        "Score-based"
+      ],
+      "2021": [
+        "Guided Diffusion",
+        "DALL-E",
+        "LDM"
+      ],
+      "2022": [
+        "Stable Diffusion",
+        "DALL-E 2",
+        "Imagen",
+        "DiT"
+      ],
+      "2023": [
+        "SDXL",
+        "DALL-E 3"
+      ],
+      "2024": [
+        "Flux"
+      ]
+    },
+    "SSM": {
+      "2021": [
+        "S4"
+      ],
+      "2022": [
+        "H3"
+      ],
+      "2023": [
+        "Hyena",
+        "Mamba"
+      ],
+      "2024": [
+        "Mamba2"
+      ]
+    },
+    "RNN": {
+      "2014": [
+        "LSTM",
+        "GRU",
+        "Seq2Seq"
+      ],
+      "2015": [
+        "Attention"
+      ]
+    },
+    "Audio": {
+      "2016": [
+        "WaveNet"
+      ],
+      "2017": [
+        "Tacotron"
+      ],
+      "2019": [
+        "Wav2Vec"
+      ],
+      "2021": [
+        "HuBERT"
+      ],
+      "2022": [
+        "Whisper",
+        "AudioLM"
+      ]
+    },
+    "Multimodal": {
+      "2021": [
+        "CLIP",
+        "ALIGN"
+      ],
+      "2022": [
+        "Flamingo"
+      ],
+      "2023": [
+        "LLaVA",
+        "GPT-4V"
+      ]
+    },
+    "RL": {
+      "2013": [
+        "DQN"
+      ],
+      "2016": [
+        "A3C"
+      ],
+      "2017": [
+        "PPO"
+      ],
+      "2018": [
+        "SAC"
+      ],
+      "2019": [
+        "MuZero"
+      ],
+      "2021": [
+        "Decision Transformer"
+      ]
+    },
+    "Graph": {
+      "2016": [
+        "GCN"
+      ],
+      "2017": [
+        "GraphSAGE",
+        "GAT"
+      ],
+      "2018": [
+        "GIN"
+      ]
+    },
+    "Segmentation": {
+      "2014": [
+        "FCN"
+      ],
+      "2015": [
+        "U-Net"
+      ],
+      "2016": [
+        "DeepLab",
+        "PSPNet"
+      ],
+      "2017": [
+        "Mask RCNN",
+        "DeepLabv3"
+      ],
+      "2019": [
+        "HRNet"
+      ]
+    },
+    "MoE": {
+      "2021": [
+        "Switch Transformer"
+      ],
+      "2020": [
+        "GShard"
+      ]
+    }
+  },
+  "ai_innovations": {
+    "2012": "AlexNet\n(Deep CNN + GPU)",
+    "2014": "GAN + Seq2Seq\n+ Attention",
+    "2015": "ResNet\n(skip connections)",
+    "2017": "Transformer\n(attention is all)",
+    "2020": "GPT-3 / ViT\n(scaling + vision)",
+    "2021": "CLIP + Diffusion\n(multimodal + gen)",
+    "2023": "LLaMA + Mamba\n(open LLM + SSM)"
+  },
+  "ai_family_domains": {
+    "CNN": "CV",
+    "ViT": "CV",
+    "Detection": "CV",
+    "GAN": "CV",
+    "Diffusion": "CV",
+    "Segmentation": "CV",
+    "Transformer_NLP": "NLP",
+    "RNN": "NLP",
+    "MoE": "NLP",
+    "SSM": "NLP",
+    "Audio": "Audio",
+    "Multimodal": "Multimodal",
+    "RL": "RL",
+    "Graph": "Graph"
+  },
+  "paleo": {
+    "trilobites_cambrian": {
+      "records": 5831,
+      "originations": {
+        "535": 63,
+        "530": 15,
+        "525": 8,
+        "520": 549,
+        "515": 415,
+        "510": 296,
+        "505": 1133,
+        "500": 749,
+        "495": 1132,
+        "490": 476,
+        "485": 789,
+        "480": 206
+      }
+    },
+    "arthropods_cambrian": {
+      "records": 7391,
+      "originations": {
+        "535": 78,
+        "530": 28,
+        "525": 27,
+        "520": 870,
+        "515": 591,
+        "510": 347,
+        "505": 1428,
+        "500": 988,
+        "495": 1366,
+        "490": 557,
+        "485": 889,
+        "480": 222
+      }
+    },
+    "mammals_kpg": {
+      "records": 7391,
+      "originations": {
+        "238": 6,
+        "204": 8,
+        "192": 3,
+        "184": 2,
+        "174": 1,
+        "168": 4,
+        "164": 1,
+        "154": 8,
+        "152": 1,
+        "144": 1,
+        "142": 2,
+        "136": 1,
+        "132": 1,
+        "124": 4,
+        "120": 9,
+        "118": 8,
+        "112": 1,
+        "106": 5,
+        "100": 26,
+        "92": 33,
+        "88": 1,
+        "84": 33,
+        "82": 225,
+        "72": 203,
+        "66": 622,
+        "62": 339,
+        "60": 433,
+        "58": 321,
+        "56": 2546,
+        "50": 355,
+        "48": 1081,
+        "44": 453,
+        "42": 18,
+        "40": 636
+      }
+    },
+    "angiosperms_cretaceous": {
+      "records": 2988,
+      "originations": {
+        "350": 2,
+        "320": 5,
+        "250": 4,
+        "240": 3,
+        "230": 12,
+        "220": 1,
+        "170": 2,
+        "160": 1,
+        "150": 2,
+        "140": 26,
+        "130": 18,
+        "120": 76,
+        "110": 185,
+        "100": 146,
+        "90": 45,
+        "80": 375,
+        "70": 322,
+        "60": 669,
+        "50": 1094
+      }
+    }
+  }
+}

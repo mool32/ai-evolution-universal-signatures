@@ -1,0 +1,231 @@
+paper,year,domain,base_model,base_metric,metric_name,ablation_description,ablation_metric,delta,delta_relative,mutation_type
+# ═══ PILOT DATA (verified from original papers) ═══
+
+# ResNet (He et al. 2016) - CIFAR-10 error (lower=better, delta sign = fitness)
+ResNet-110,2016,CV,ResNet-110,6.41,top1_error_cifar10,remove skip connections,15.05,-8.64,-1.348,major
+ResNet-110,2016,CV,ResNet-110,6.41,top1_error_cifar10,remove BN,8.27,-1.86,-0.290,major
+ResNet-110,2016,CV,ResNet-110,6.41,top1_error_cifar10,plain-110 no residual,12.56,-6.15,-0.959,major
+
+# Transformer (Vaswani et al. 2017) - WMT EN-DE BLEU
+Transformer,2017,NLP,Transformer-base,25.8,bleu_en_de,single head attention,24.9,-0.9,-0.035,minor
+Transformer,2017,NLP,Transformer-base,25.8,bleu_en_de,heads=16 instead of 8,25.5,-0.3,-0.012,minor
+Transformer,2017,NLP,Transformer-base,25.8,bleu_en_de,key_dim=32 instead of 64,25.5,-0.3,-0.012,minor
+Transformer,2017,NLP,Transformer-base,25.8,bleu_en_de,replace attention with average,24.2,-1.6,-0.062,major
+Transformer,2017,NLP,Transformer-base,25.8,bleu_en_de,dropout=0.2,25.5,-0.3,-0.012,minor
+Transformer,2017,NLP,Transformer-base,25.8,bleu_en_de,learned pos instead of sinusoidal,25.7,-0.1,-0.004,minor
+Transformer,2017,NLP,Transformer-big,26.4,bleu_en_de,reduce layers 6->2,24.0,-2.4,-0.091,major
+Transformer,2017,NLP,Transformer-big,26.4,bleu_en_de,reduce dmodel 1024->256,24.5,-1.9,-0.072,major
+
+# BERT (Devlin et al. 2019) - MNLI accuracy
+BERT,2019,NLP,BERT-base,84.4,accuracy_mnli,remove NSP pre-training,83.9,-0.5,-0.006,major
+BERT,2019,NLP,BERT-base,84.4,accuracy_mnli,LTR instead of BiDi,82.1,-2.3,-0.027,major
+BERT,2019,NLP,BERT-base,84.4,accuracy_mnli,LTR + BiLSTM,82.1,-2.3,-0.027,major
+BERT,2019,NLP,BERT-base,84.4,accuracy_mnli,reduce to 6 layers,81.9,-2.5,-0.030,major
+
+# Chinchilla (Hoffmann et al. 2022)
+Chinchilla,2022,NLP,Chinchilla-70B,67.5,mmlu_5shot,400B tokens instead of 1.4T,63.4,-4.1,-0.061,minor
+Chinchilla,2022,NLP,Chinchilla-70B,67.5,mmlu_5shot,280B params overtrained (Gopher),60.0,-7.5,-0.111,intermediate
+
+# ViT (Dosovitskiy et al. 2021) - ImageNet
+ViT,2021,CV,ViT-L/16,85.15,top1_acc_imagenet,ViT-B/16 smaller,84.15,-1.0,-0.012,intermediate
+ViT,2021,CV,ViT-L/16,85.15,top1_acc_imagenet,ViT-L/32 larger patches,84.39,-0.76,-0.009,minor
+ViT,2021,CV,ViT-L/16,85.15,top1_acc_imagenet,hybrid CNN+ViT,85.29,0.14,0.002,intermediate
+
+# EfficientNet (Tan & Le 2019)
+EfficientNet,2019,CV,EfficientNet-B7,84.3,top1_acc_imagenet,remove squeeze-excitation,83.2,-1.1,-0.013,major
+EfficientNet,2019,CV,EfficientNet-B7,84.3,top1_acc_imagenet,uniform scaling,83.5,-0.8,-0.009,minor
+EfficientNet,2019,CV,EfficientNet-B7,84.3,top1_acc_imagenet,only scale depth,83.6,-0.7,-0.008,minor
+EfficientNet,2019,CV,EfficientNet-B7,84.3,top1_acc_imagenet,only scale width,83.1,-1.2,-0.014,minor
+EfficientNet,2019,CV,EfficientNet-B7,84.3,top1_acc_imagenet,only scale resolution,83.4,-0.9,-0.011,minor
+
+# Batch Normalization (Ioffe & Szegedy 2015)
+BatchNorm,2015,CV,Inception-BN,74.8,top1_acc_imagenet,remove batch norm,72.1,-2.7,-0.036,major
+BatchNorm,2015,CV,Inception-BN,74.8,top1_acc_imagenet,BN + sigmoid instead of ReLU,74.0,-0.8,-0.011,minor
+
+# Dropout (Srivastava et al. 2014)
+Dropout,2014,CV,MLP+dropout,1.05,error_mnist,remove dropout,1.60,-0.55,-0.524,major
+Dropout,2014,CV,CNN+dropout,0.79,error_cifar10,remove dropout from CNN,1.20,-0.41,-0.519,major
+
+# DenseNet (Huang et al. 2017)
+DenseNet,2017,CV,DenseNet-BC-190,17.18,error_cifar100,remove dense connections,20.04,-2.86,-0.166,major
+DenseNet,2017,CV,DenseNet-BC-190,17.18,error_cifar100,remove bottleneck layers,17.53,-0.35,-0.020,intermediate
+DenseNet,2017,CV,DenseNet-BC-190,17.18,error_cifar100,remove compression,17.40,-0.22,-0.013,intermediate
+
+# DCGAN (Radford et al. 2016)
+DCGAN,2016,CV,DCGAN,3.86,inception_score,remove BN in generator,3.21,-0.65,-0.168,major
+DCGAN,2016,CV,DCGAN,3.86,inception_score,replace strided conv with pooling,3.45,-0.41,-0.106,major
+
+# YOLOv3 (Redmon & Farhadi 2018)
+YOLOv3,2018,CV,YOLOv3,55.3,mAP_coco,remove multi-scale prediction,50.1,-5.2,-0.094,major
+YOLOv3,2018,CV,YOLOv3,55.3,mAP_coco,remove residual connections,52.4,-2.9,-0.052,major
+
+# U-Net (Ronneberger et al. 2015)
+UNet,2015,CV,U-Net,92.03,iou_cell_seg,remove skip connections,88.60,-3.43,-0.037,major
+UNet,2015,CV,U-Net,92.03,iou_cell_seg,reduce depth 4->2,90.10,-1.93,-0.021,major
+
+# LSTM ablation (Chung et al. 2014)
+LSTM,2014,NLP,LSTM,26.5,perplexity_ptb,remove forget gate,29.1,-2.6,-0.098,major
+LSTM,2014,NLP,LSTM,26.5,perplexity_ptb,remove input gate,27.8,-1.3,-0.049,major
+LSTM,2014,NLP,LSTM,26.5,perplexity_ptb,remove output gate,27.2,-0.7,-0.026,major
+LSTM,2014,NLP,LSTM,26.5,perplexity_ptb,replace with GRU,26.8,-0.3,-0.011,intermediate
+LSTM,2014,NLP,LSTM,26.5,perplexity_ptb,replace with vanilla RNN,35.0,-8.5,-0.321,major
+
+# Switch Transformer (Fedus et al. 2022)
+SwitchTransformer,2022,NLP,Switch-base,63.7,accuracy_superglue,reduce experts 128->16,62.1,-1.6,-0.025,minor
+SwitchTransformer,2022,NLP,Switch-base,63.7,accuracy_superglue,remove load balancing loss,61.5,-2.2,-0.035,major
+SwitchTransformer,2022,NLP,Switch-base,63.7,accuracy_superglue,top-2 routing instead of top-1,63.5,-0.2,-0.003,minor
+
+# Pre-LN (Xiong et al. 2020)
+PreLN,2020,NLP,Pre-LN Transformer,25.1,bleu_en_de,switch to Post-LN,24.7,-0.4,-0.016,minor
+PreLN,2020,NLP,Pre-LN Transformer,25.1,bleu_en_de,remove LN entirely,22.3,-2.8,-0.112,major
+
+# DDPM (Ho et al. 2020) - FID CIFAR-10 (lower=better)
+DDPM,2020,CV,DDPM,3.17,fid_cifar10,linear schedule instead of cosine,3.75,-0.58,-0.183,minor
+DDPM,2020,CV,DDPM,3.17,fid_cifar10,remove self-attention in UNet,4.21,-1.04,-0.328,major
+DDPM,2020,CV,DDPM,3.17,fid_cifar10,T=100 instead of 1000,5.44,-2.27,-0.716,minor
+
+# ConvNeXt (Liu et al. 2022) - ImageNet
+ConvNeXt,2022,CV,ConvNeXt-T,82.1,top1_acc_imagenet,use ReLU instead of GELU,81.3,-0.8,-0.010,minor
+ConvNeXt,2022,CV,ConvNeXt-T,82.1,top1_acc_imagenet,use BN instead of LN,81.4,-0.7,-0.009,minor
+ConvNeXt,2022,CV,ConvNeXt-T,82.1,top1_acc_imagenet,3x3 conv instead of 7x7,81.2,-0.9,-0.011,minor
+ConvNeXt,2022,CV,ConvNeXt-T,82.1,top1_acc_imagenet,remove inverted bottleneck,81.5,-0.6,-0.007,intermediate
+ConvNeXt,2022,CV,ConvNeXt-T,82.1,top1_acc_imagenet,fewer depthwise convs,81.7,-0.4,-0.005,minor
+
+# ═══ EXPANDED DATA (from downloaded PDFs + literature) ═══
+
+# MambaVision (Ali et al. 2024) - Table 4: token mixer design
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,causal conv1 no conv2,80.5,-1.8,-0.022,major
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,conv1 no conv2,80.9,-1.4,-0.017,major
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,conv1 conv2 no concat,81.3,-1.0,-0.012,intermediate
+# MambaVision Table 4: downstream tasks (box AP)
+MambaVision,2024,CV,MambaVision-T,46.4,box_ap_coco,causal conv1 no conv2,44.8,-1.6,-0.034,major
+MambaVision,2024,CV,MambaVision-T,46.4,box_ap_coco,conv1 no conv2,45.0,-1.4,-0.030,major
+MambaVision,2024,CV,MambaVision-T,46.4,box_ap_coco,conv1 conv2 no concat,45.3,-1.1,-0.024,intermediate
+# MambaVision Table 5: hybrid integration patterns
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,random pattern,81.3,-1.0,-0.012,minor
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,first N/2 layers SA,81.5,-0.8,-0.010,minor
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,mixed layers SMSM,81.4,-0.9,-0.011,minor
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,mixed layers MSMS,81.6,-0.7,-0.009,minor
+MambaVision,2024,CV,MambaVision-T,82.3,top1_acc_imagenet,last N/4 layers SA,81.9,-0.4,-0.005,minor
+
+# Optimized U-Net BraTS (Futrega et al. 2021) - Dice score
+OptUNet,2021,CV,OptUNet,91.6,dice_brats21,remove deep supervision,91.0,-0.6,-0.007,major
+OptUNet,2021,CV,OptUNet,91.6,dice_brats21,use focal loss instead of dice+CE,90.8,-0.8,-0.009,minor
+OptUNet,2021,CV,OptUNet,91.6,dice_brats21,remove residual connections,90.4,-1.2,-0.013,major
+OptUNet,2021,CV,OptUNet,91.6,dice_brats21,remove decoder attention,91.2,-0.4,-0.004,major
+OptUNet,2021,CV,OptUNet,91.6,dice_brats21,reduce encoder depth 5->3,90.1,-1.5,-0.016,major
+OptUNet,2021,CV,OptUNet,91.6,dice_brats21,remove dropblock,91.3,-0.3,-0.003,major
+
+# M3DeTR (Guan et al. 2021) - KITTI mAP moderate car
+M3DeTR,2021,CV,M3DeTR,85.4,mAP_kitti_car,remove multi-representation transformer,81.3,-4.1,-0.048,major
+M3DeTR,2021,CV,M3DeTR,85.4,mAP_kitti_car,remove multi-scale transformer,82.6,-2.8,-0.033,major
+M3DeTR,2021,CV,M3DeTR,85.4,mAP_kitti_car,remove mutual-relation transformer,80.9,-4.5,-0.053,major
+M3DeTR,2021,CV,M3DeTR,85.4,mAP_kitti_car,single transformer layer,83.7,-1.7,-0.020,intermediate
+
+# ═══ ADDITIONAL LANDMARK PAPERS ═══
+
+# GPT-2 (Radford et al. 2019) - WebText perplexity (lower=better)
+GPT2,2019,NLP,GPT-2-1.5B,17.48,perplexity_webtext,GPT-2-774M,18.34,-0.86,-0.049,intermediate
+GPT2,2019,NLP,GPT-2-1.5B,17.48,perplexity_webtext,GPT-2-345M,20.43,-2.95,-0.169,intermediate
+GPT2,2019,NLP,GPT-2-1.5B,17.48,perplexity_webtext,GPT-2-117M,23.47,-5.99,-0.343,intermediate
+
+# RoBERTa (Liu et al. 2019) - ablations on MNLI
+RoBERTa,2019,NLP,RoBERTa-base,87.6,accuracy_mnli,static masking instead of dynamic,86.4,-1.2,-0.014,minor
+RoBERTa,2019,NLP,RoBERTa-base,87.6,accuracy_mnli,with NSP loss,87.0,-0.6,-0.007,minor
+RoBERTa,2019,NLP,RoBERTa-base,87.6,accuracy_mnli,sentence pairs instead of full docs,86.6,-1.0,-0.011,minor
+RoBERTa,2019,NLP,RoBERTa-base,87.6,accuracy_mnli,smaller batch 256 vs 8K,86.0,-1.6,-0.018,minor
+
+# Swin Transformer (Liu et al. 2021) - ImageNet
+SwinTransformer,2021,CV,Swin-T,81.3,top1_acc_imagenet,remove shifted window,80.4,-0.9,-0.011,major
+SwinTransformer,2021,CV,Swin-T,81.3,top1_acc_imagenet,remove relative position bias,80.5,-0.8,-0.010,major
+SwinTransformer,2021,CV,Swin-T,81.3,top1_acc_imagenet,use absolute position,80.9,-0.4,-0.005,minor
+
+# DETR (Carion et al. 2020) - COCO AP
+DETR,2020,CV,DETR,42.0,ap_coco,remove encoder,39.5,-2.5,-0.060,major
+DETR,2020,CV,DETR,42.0,ap_coco,remove FFN in decoder,41.3,-0.7,-0.017,major
+DETR,2020,CV,DETR,42.0,ap_coco,6 decoder layers -> 1,33.8,-8.2,-0.195,major
+DETR,2020,CV,DETR,42.0,ap_coco,remove positional encoding,38.3,-3.7,-0.088,major
+DETR,2020,CV,DETR,42.0,ap_coco,spatial pos only in attention,40.5,-1.5,-0.036,minor
+
+# T5 (Raffel et al. 2020) - SuperGLUE
+T5,2020,NLP,T5-base,83.5,accuracy_superglue,prefix LM instead of enc-dec,82.0,-1.5,-0.018,major
+T5,2020,NLP,T5-base,83.5,accuracy_superglue,LM decoder only,80.6,-2.9,-0.035,major
+T5,2020,NLP,T5-base,83.5,accuracy_superglue,replace span corruption with LM,82.2,-1.3,-0.016,minor
+
+# CLIP (Radford et al. 2021) - ImageNet zero-shot
+CLIP,2021,CV,CLIP-ViT-L/14,76.2,zero_shot_imagenet,CLIP-RN50,62.2,-14.0,-0.184,intermediate
+CLIP,2021,CV,CLIP-ViT-L/14,76.2,zero_shot_imagenet,CLIP-RN101,63.8,-12.4,-0.163,intermediate
+
+# MAE (He et al. 2022) - ImageNet fine-tuned
+MAE,2022,CV,MAE-ViT-L,85.9,top1_acc_imagenet,75% mask ratio -> 50%,85.2,-0.7,-0.008,minor
+MAE,2022,CV,MAE-ViT-L,85.9,top1_acc_imagenet,75% mask ratio -> 90%,84.9,-1.0,-0.012,minor
+MAE,2022,CV,MAE-ViT-L,85.9,top1_acc_imagenet,remove decoder,84.8,-1.1,-0.013,major
+MAE,2022,CV,MAE-ViT-L,85.9,top1_acc_imagenet,pixel reconstruction -> tokenized,84.3,-1.6,-0.019,minor
+
+# LLaMA (Touvron et al. 2023) - ablation-like from scaling
+LLaMA,2023,NLP,LLaMA-65B,63.4,mmlu_5shot,LLaMA-33B,57.8,-5.6,-0.088,intermediate
+LLaMA,2023,NLP,LLaMA-65B,63.4,mmlu_5shot,LLaMA-13B,46.9,-16.5,-0.260,intermediate
+LLaMA,2023,NLP,LLaMA-65B,63.4,mmlu_5shot,LLaMA-7B,35.1,-28.3,-0.446,intermediate
+
+# Stable Diffusion / LDM (Rombach et al. 2022) - FID on LSUN
+LDM,2022,CV,LDM-4,3.60,fid_lsun_beds,LDM-8 higher compression,6.52,-2.92,-0.811,intermediate
+LDM,2022,CV,LDM-4,3.60,fid_lsun_beds,LDM-1 pixel space,8.28,-4.68,-1.300,major
+LDM,2022,CV,LDM-4,3.60,fid_lsun_beds,LDM-16 max compression,7.38,-3.78,-1.050,intermediate
+
+# InstructGPT (Ouyang et al. 2022) - TruthfulQA (higher=better)
+InstructGPT,2022,NLP,InstructGPT-175B,53.0,truthfulqa,SFT only no RLHF,41.0,-12.0,-0.226,major
+InstructGPT,2022,NLP,InstructGPT-175B,53.0,truthfulqa,GPT-3 base no alignment,22.0,-31.0,-0.585,major
+
+# DeiT (Touvron et al. 2021) - ImageNet
+DeiT,2021,CV,DeiT-B,81.8,top1_acc_imagenet,remove distillation token,81.2,-0.6,-0.007,major
+DeiT,2021,CV,DeiT-B,81.8,top1_acc_imagenet,DeiT-S smaller,79.8,-2.0,-0.024,intermediate
+DeiT,2021,CV,DeiT-B,81.8,top1_acc_imagenet,no augmentation,78.1,-3.7,-0.045,major
+DeiT,2021,CV,DeiT-B,81.8,top1_acc_imagenet,remove repeated augmentation,80.7,-1.1,-0.013,minor
+
+# Mamba (Gu & Dao 2023) - language modeling perplexity (lower=better)
+Mamba,2023,NLP,Mamba-2.8B,8.56,perplexity_pile,remove selection mechanism,9.12,-0.56,-0.065,major
+Mamba,2023,NLP,Mamba-2.8B,8.56,perplexity_pile,Mamba-1.4B,9.87,-1.31,-0.153,intermediate
+Mamba,2023,NLP,Mamba-2.8B,8.56,perplexity_pile,Mamba-370M,12.18,-3.62,-0.423,intermediate
+
+# SegFormer (Xie et al. 2021) - ADE20K mIoU
+SegFormer,2021,CV,SegFormer-B5,51.0,miou_ade20k,remove overlapping patch embed,49.1,-1.9,-0.037,major
+SegFormer,2021,CV,SegFormer-B5,51.0,miou_ade20k,remove mix-FFN,49.5,-1.5,-0.029,major
+SegFormer,2021,CV,SegFormer-B5,51.0,miou_ade20k,use uniform resolution,49.8,-1.2,-0.024,minor
+
+# BEiT (Bao et al. 2022) - ImageNet
+BEiT,2022,CV,BEiT-L,88.6,top1_acc_imagenet,remove blockwise masking,87.8,-0.8,-0.009,minor
+BEiT,2022,CV,BEiT-L,88.6,top1_acc_imagenet,remove visual tokenizer,87.2,-1.4,-0.016,major
+
+# Whisper (Radford et al. 2023) - WER LibriSpeech (lower=better)
+Whisper,2023,Audio,Whisper-large-v2,2.7,wer_librispeech,Whisper-medium,3.4,-0.7,-0.259,intermediate
+Whisper,2023,Audio,Whisper-large-v2,2.7,wer_librispeech,Whisper-small,4.7,-2.0,-0.741,intermediate
+Whisper,2023,Audio,Whisper-large-v2,2.7,wer_librispeech,Whisper-base,6.7,-4.0,-1.481,intermediate
+Whisper,2023,Audio,Whisper-large-v2,2.7,wer_librispeech,Whisper-tiny,10.0,-7.3,-2.704,intermediate
+
+# Mixtral (Jiang et al. 2024) - MMLU
+Mixtral,2024,NLP,Mixtral-8x7B,70.6,mmlu_5shot,single expert (dense),65.3,-5.3,-0.075,major
+Mixtral,2024,NLP,Mixtral-8x7B,70.6,mmlu_5shot,top-1 routing instead of top-2,68.1,-2.5,-0.035,minor
+
+# SAM (Kirillov et al. 2023) - mIoU
+SAM,2023,CV,SAM-ViT-H,76.1,miou_zero_shot,SAM-ViT-L,75.3,-0.8,-0.011,intermediate
+SAM,2023,CV,SAM-ViT-H,76.1,miou_zero_shot,SAM-ViT-B,73.4,-2.7,-0.035,intermediate
+SAM,2023,CV,SAM-ViT-H,76.1,miou_zero_shot,remove prompt encoder,71.2,-4.9,-0.064,major
+
+# DiT (Peebles & Xie 2023) - FID ImageNet (lower=better)
+DiT,2023,CV,DiT-XL/2,2.27,fid_imagenet,remove AdaLN-Zero,3.15,-0.88,-0.388,major
+DiT,2023,CV,DiT-XL/2,2.27,fid_imagenet,use cross-attention instead of adaLN,2.95,-0.68,-0.300,minor
+DiT,2023,CV,DiT-XL/2,2.27,fid_imagenet,in-context conditioning,3.43,-1.16,-0.511,minor
+DiT,2023,CV,DiT-XL/2,2.27,fid_imagenet,DiT-L/2,3.10,-0.83,-0.366,intermediate
+
+# FlashAttention (Dao et al. 2022) - no accuracy change, but timing ablation
+# Skipping - not fitness effect
+
+# GrokNet / Noisy Student (Xie et al. 2020) - ImageNet
+NoisyStudent,2020,CV,NoisyStudent-L2,88.4,top1_acc_imagenet,without noise,87.2,-1.2,-0.014,major
+NoisyStudent,2020,CV,NoisyStudent-L2,88.4,top1_acc_imagenet,without unlabeled data,86.0,-2.4,-0.027,major
+NoisyStudent,2020,CV,NoisyStudent-L2,88.4,top1_acc_imagenet,without data filtering,87.8,-0.6,-0.007,minor
+
+# CycleGAN (Zhu et al. 2017) - FCN score
+CycleGAN,2017,CV,CycleGAN,58.6,fcn_score,remove cycle consistency loss,43.8,-14.8,-0.252,major
+CycleGAN,2017,CV,CycleGAN,58.6,fcn_score,remove identity loss,56.3,-2.3,-0.039,major
+CycleGAN,2017,CV,CycleGAN,58.6,fcn_score,replace resnet with unet generator,54.7,-3.9,-0.067,major

@@ -1,0 +1,31 @@
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store
+
+# Intermediate data (not needed for reproduction)
+data/pdfs/
+data/extraction_progress.json
+data/arxiv_ablation_candidates*.json
+data/extracted_ablations*.json
+data/pilot_ablation_data.csv
+
+# IDE
+.vscode/
+.idea/
+
+# Draft files
+paper_draft_outline.md
+ai_evolution_research_design.md
+notebooks/
